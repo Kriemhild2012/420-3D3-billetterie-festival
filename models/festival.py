@@ -3,7 +3,7 @@ from models.journee import Journee
 
 class Festival():
 	def __init__(self, nom, journees : list[Journee]) -> None:
-		self.nom = nom,
+		self.nom = nom
 		self.journees = journees
 
 	def __str__(self) -> str:

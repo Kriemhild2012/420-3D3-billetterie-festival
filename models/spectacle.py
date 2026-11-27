@@ -2,12 +2,12 @@ from typing import Literal
 
 class Spectacle():
 	def __init__(self, nom : str, scene : str, heure : str, categorie : str, places : int, prix_base : float, statut : Literal["disponible", "complet"] = "disponible") -> None:
-		self.nom = nom,
-		self.scene = scene,
-		self.heure = heure,
-		self.categorie = categorie,
-		self.places = places,
-		self.prix_base = prix_base,
+		self.nom = nom
+		self.scene = scene
+		self.heure = heure
+		self.categorie = categorie
+		self.places = places
+		self.prix_base = prix_base
 		self.statut = statut
 
 	def __repr__(self) -> str:
