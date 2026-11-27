@@ -34,9 +34,11 @@ def accueil():
     tri = request.args.get("tri", "jour")
     # Construction du programme par jour (par défaut, avant la story 2)
     programme = {j.nom : j.spectacles for j in FESTIVAL.journees}
-    print(programme)
     return render_template("accueil.html", festival=FESTIVAL, programme=programme, tri=tri)
 
 
 if __name__ == "__main__":
+    spectacle_4_vendredi = Spectacle("Les Étoiles du Nord", "Grande Scène", "19h00", "pop", 5, 45.0)
+    print(spectacle_4_vendredi.__eq__(spectacle_1_vendredi))
+    
     app.run(debug=True)
