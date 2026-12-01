@@ -1,6 +1,7 @@
 import pytest
 
 from models.registre import Registre
+from models.spectacle import Spectacle
 
 
 @pytest.fixture(autouse=True)
@@ -22,6 +23,8 @@ def test_les_deux_references_partagent_les_reservations():
     r1 = Registre()
     r2 = Registre()
 
-    r1.ajouter("Réservation de Marie")
+    s1 = Spectacle("Les Étoiles du Nord", "Grande Scène", "19h00", "pop", 5, 45.0)
+
+    r1.ajouter("Marie", s1)
 
     assert r2.total() == 1
