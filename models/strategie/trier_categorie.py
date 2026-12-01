@@ -6,7 +6,7 @@ from models.strategie.strategie_tri import StrategieTri
 class TrierCategorie(StrategieTri):
     mode = "categorie"
 
-    def regrouper(self):
+    def regrouper(self) -> dict:
         programme = {}
 
         for journee in self.festival.journees:

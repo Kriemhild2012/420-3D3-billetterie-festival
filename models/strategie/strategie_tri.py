@@ -7,7 +7,7 @@ class StrategieTri(ABC):
         self.festival = festival
 
     @abstractmethod
-    def regrouper(self):
+    def regrouper(self) -> dict :
         pass
 
 
