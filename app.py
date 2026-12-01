@@ -1,8 +1,8 @@
 from flask import Flask, render_template, request
-from models import spectacle
 from models.festival import Festival
 from models.spectacle import Spectacle
 from models.journee import Journee
+from models.strategie.strategie_tri import MODES_TRI, selectionner_strategie
 
 app = Flask(__name__)
 
@@ -30,10 +30,17 @@ FESTIVAL = Festival("Festival Montréal en Fête", [journee_vendredi, journee_sa
 
 @app.route("/")
 def accueil():
-    tri = request.args.get("tri", "jour")
-    # Construction du programme par jour (par défaut, avant la story 2)
-    programme = {j.nom : j.spectacles for j in FESTIVAL.journees}
-    return render_template("accueil.html", festival=FESTIVAL, programme=programme, tri=tri)
+    tri_demande = request.args.get("tri", "jour")
+    strategie = selectionner_strategie(tri_demande, FESTIVAL)
+    programme = strategie.regrouper()
+
+    return render_template(
+        "accueil.html",
+        festival=FESTIVAL,
+        programme=programme,
+        tri=strategie.mode,
+        modes=MODES_TRI,
+    )
 
 
 if __name__ == "__main__":
