@@ -26,3 +26,7 @@ class Registre():
 	def total(self):
 		with self._verrou:
 			return len(self.reservations)
+
+	def vider(self):
+		with self._verrou:
+			self.reservations.clear()
