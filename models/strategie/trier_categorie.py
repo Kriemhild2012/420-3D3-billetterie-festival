@@ -1,11 +1,16 @@
 from typing import override
 
+from models.festival import Festival
 from models.strategie.strategie_tri import StrategieTri
 
-class trierCategorie(StrategieTri):
-	def __init__(self, spectacles) -> None:
-		super().__init__(spectacles)
+class TrierCategorie(StrategieTri):
+    mode = "categorie"
 
-	def trier(self):
-		tries = sorted(self.spectacles, key=lambda f: str(f["categorie"]))
-        return tries
+    def regrouper(self):
+        programme = {}
+
+        for journee in self.festival.journees:
+            for spectacle in journee.spectacles:
+                programme.setdefault(spectacle.categorie, []).append(spectacle)
+
+        return programme
