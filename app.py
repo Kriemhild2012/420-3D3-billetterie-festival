@@ -1,8 +1,10 @@
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
 from models.festival import Festival
 from models.spectacle import Spectacle
 from models.journee import Journee
+from models.registre import Registre
 from models.strategie.strategie_tri import MODES_TRI, selectionner_strategie
+from models.fabrique_billet import get_billet
 
 app = Flask(__name__)
 
@@ -41,6 +43,54 @@ def accueil():
         tri=strategie.mode,
         modes=MODES_TRI,
     )
+
+@app.route("/reserver", methods=["GET"])
+def reserver():
+    # Récupérer tous les spectacles disponibles (toutes journées confondues)
+    disponibles = [
+        s for j in FESTIVAL.journees
+        for s in j.spectacles
+        if s.statut != "complet"
+    ]
+    return render_template("reservation.html", spectacles=disponibles)
+
+
+@app.route("/reserver", methods=["POST"])
+def reserver_post():
+    nom_client    = request.form["nom_client"]
+    nom_spectacle = request.form["spectacle"]
+
+    spectacle_choisi = None
+    for journee in FESTIVAL.journees:
+        for s in journee.spectacles:
+            if s.nom == nom_spectacle:
+                spectacle_choisi = s
+                break
+
+    if spectacle_choisi is None or spectacle_choisi.statut == "complet":
+        disponibles = [s for j in FESTIVAL.journees for s in j.spectacles if s.statut != "complet"]
+        return render_template("reservation.html",
+                               spectacles=disponibles,
+                               erreur="Ce spectacle est complet ou introuvable.")
+
+    # Créer le billet et enregistrer la réservation — à vous d'implémenter
+    billet = get_billet("spectacle", spectacle_choisi)   # votre fabrique
+    Registre().ajouter(nom_client, billet)               # votre registre
+
+    return redirect(url_for("confirmation",
+                            nom=nom_client,
+                            type_billet="spectacle",
+                            cible=spectacle_choisi.nom,
+                            prix=billet.prix_base))
+
+
+@app.route("/confirmation")
+def confirmation():
+    return render_template("confirmation.html",
+                           nom=request.args.get("nom"),
+                           type_billet=request.args.get("type_billet"),
+                           cible=request.args.get("cible"),
+                           prix=request.args.get("prix"))
 
 
 if __name__ == "__main__":
