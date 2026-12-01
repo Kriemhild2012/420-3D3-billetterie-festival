@@ -20,6 +20,7 @@ class Registre():
 		reservation = (nom_client, billet)
 		with self._verrou:
 			billet.places -= 1  # Décrémenter le nombre de places disponibles pour le billet
+			billet.statut = "complet" if billet.places == 0 else "disponible"  # Mettre à jour le statut du billet
 			self.reservations.append(reservation)
 
 	def liste(self):
