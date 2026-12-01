@@ -1,4 +1,5 @@
 import threading
+from models.spectacle import Spectacle
 
 class Registre():
 	_instance = None
@@ -15,8 +16,10 @@ class Registre():
 		self._verrou = threading.Lock()
 		self.reservations: list = []
 
-	def ajouter(self, reservation):
+	def ajouter(self, nom_client, billet : Spectacle):
+		reservation = (nom_client, billet)
 		with self._verrou:
+			billet.places -= 1  # Décrémenter le nombre de places disponibles pour le billet
 			self.reservations.append(reservation)
 
 	def liste(self):
